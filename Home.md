@@ -9,6 +9,3 @@ In this section we provide a quick introduction to CLU+:
    1. [[Actor prerequisits | Introduction#actor-prerequisits]]
    1. [[Asyncio calls | Introduction#asyncio-calls]]
    1. [[Classic calls | Introduction#classic-calls]]
-1. [[Complex data transfer | Introduction#complex-data-transfer]]
-   1. [[Standard python lists, dictionaries and more | Introduction#standard-python-lists-dictionaries-and-more]]
-   1. [[Numpy types with json pickle | Introduction#numpy-types-with-json-pickle]]
