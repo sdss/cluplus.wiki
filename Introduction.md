@@ -1,7 +1,7 @@
 # Recursive config file loading
 
 ## cluplus.configloader.Loader
-Using _!include YOUR_CONFIG_FILE_ in your master config file (eg: [[lvmnps_dli.yml | https://github.com/wasndas/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli.yml]]) one or more config files (eg: [[lvmnps_dli_1.yml | https://github.com/wasndas/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli_1.yml]] & [[lvmnps_dli_2.yml | https://github.com/wasndas/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli_2.yml]]) are loaded relative from the path of the master config file (eg: [[lvmnps_dli.yml) | https://github.com/wasndas/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli.yml]] to the specified json node.
+Using _!include YOUR_CONFIG_FILE_ in your master config file (eg: [[lvmnps_dli.yml | https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli.yml]]) one or more config files (eg: [[lvmnps_dli_1.yml | https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli_1.yml]] & [[lvmnps_dli_2.yml | https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli_2.yml]]) are loaded relative from the path of the master config file (eg: [[lvmnps_dli.yml) | https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/etc/lvmnps/lvmnps_dli.yml]] to the specified json node.
 
     ---- snip ----
     switches:
@@ -9,7 +9,7 @@ Using _!include YOUR_CONFIG_FILE_ in your master config file (eg: [[lvmnps_dli.y
         DLI_NPS_02: !include lvmnps_dli_2.yml
     ---- snip ----
 
-Just use a named parameter _loader_ while instancing the Actor, see [[ here | https://github.com/wasndas/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/actor/actor.py#L66]]
+Just use a named parameter _loader_ while instancing the Actor, see [[ here | https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/actor/actor.py#L66]]
 
     from clu.actor import AMQPActor
     from cluplus.configloader import Loader
@@ -22,7 +22,7 @@ Most of the examples from here are using the actor from [lvmtan](https://github.
 ## Actor prerequisits
 
 Before using the clu+ client an extra actor command to retrieve the supported commands of the actor is needed, 
-see [here](https://github.com/wasndas/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/actor/commands/__init__.py#L6)
+see [here](https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/actor/commands/__init__.py#L6)
 
 
     from clu.parsers.click import command_parser
@@ -96,7 +96,7 @@ Always use try-exception blocks !
 
         lvm_sci_pwi.offset(ra_add_arcsec=10)
 
-1. Complex parameters: This can be accomplished implementing your own click.ParamType and json, see [here](https://github.com/wasndas/cluplus/blob/ab89c95676acfabce87fda161a77fe75ccaa536d/tests/proto/actor/commands/complex_data_with_jsonstring.py)
+1. Complex parameters: This can be accomplished implementing your own click.ParamType and json, see [here](https://github.com/sdss/cluplus/blob/ab89c95676acfabce87fda161a77fe75ccaa536d/tests/proto/actor/commands/complex_data_with_jsonstring.py)
 
          l = [1,2,3,4]
          d = {'a"': 10, "b": 20}
@@ -117,7 +117,7 @@ Always use try-exception blocks !
 
 **WARNING**: Don't use single quote ' in strings, json can handle that quite well, but the click parser goes bananas.
 
-1. Numpy types with json pickle: alternative way of transfering complex data, eg: numpy array's, see [here](https://github.com/wasndas/cluplus/blob/8eec4bde7c4c1d80c91af897a63d5f5b911cffba/tests/proto/actor/commands/complex_data_with_jsonpickle.py#L57).
+1. Numpy types with json pickle: alternative way of transfering complex data, eg: numpy array's, see [here](https://github.com/sdss/cluplus/blob/8eec4bde7c4c1d80c91af897a63d5f5b911cffba/tests/proto/actor/commands/complex_data_with_jsonpickle.py#L57).
 
          bright = np.rec.array([(1,'Sirius', -1.45, 'A1V'),
                               (2,'Canopus', -0.73, 'F0Ib'),
