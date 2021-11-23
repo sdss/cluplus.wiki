@@ -207,6 +207,6 @@ Calls to Commands in parallel with invoke have to be prepended with _async__. Th
 The rest is more less the same as with the asyncio commands from before.
 
 ## Notes
-* In the classic mode for every command it opens/closes to the server, so it is a little slower, maybe this could be fixed with a python thread.
+* In the classic mode for every command it opens/closes a connection to the actor, so it is a little slower, maybe this could be fixed with a python thread.
 * Dont mix asyncio & classic mode, it will not work.
 
