@@ -220,7 +220,7 @@ Sequential calls are the same without await.
           amqpc.log.error(f"Exception: {e}")
 
 ### Parallel calls 
-Calls to Commands in parallel with invoke have to be prepended with _async__. The Proxy tries to detect if it is called from a running asyncio.loop, which is not working from invoke.
+Calls to Commands in parallel with invoke have to be prepended with _async__, otherwise the commands will be run sequentially. I have chosen the prepend _async__ over an extra named parameter.
 
         invoke(
             lvm_sci_pwi.async_ping(),
