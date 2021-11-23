@@ -182,8 +182,9 @@ While command(s) are running its possible to get status updates.
                 # returns either data or an exception, check with isinstance(..., Exception)
                 pwi_rc, foc_rc = ex.args
 
-1. Surpress exception, sometimes you dont want to have an exception, this can be done with a named call parameter _return_exceptions=True_,
+1. Sometimes you dont want to have an exception, this can be done with a named call parameter _return_exceptions=True_,
 then the return values and errors can be parsed afterwards.
+
        pwi_rc, foc_rc = await invoke(
                             lvm_sci_pwi.ping(),
                             lvm_sci_foc.ping()
