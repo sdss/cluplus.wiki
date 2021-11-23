@@ -168,6 +168,28 @@ While command(s) are running its possible to get status updates.
     
         await lvm_sci_foc.moveToLimit(-1, callback=callback)
 
+### Handling errors with invoke
+
+1. When several commands are run with _invoke_ some or all can fail, if there is an error it throws an exception _cluplus.exceptions.ProxyPartialInvokeException_ and the return values and errors are added to the exception as a list.
+
+        try:
+                await invoke(
+                    lvm_sci_pwi.ping(),
+                    lvm_sci_foc.ping()
+                )
+
+        except ProxyPartialInvokeException as ex:
+                # returns either data or an exception, check with isinstance(..., Exception)
+                pwi_rc, foc_rc = ex.args
+
+1. Surpress exception, sometimes you dont want to have an exception, this can be done with a named call parameter _return_exceptions=True_,
+then the return values and errors can be parsed afterwards.
+       pwi_rc, foc_rc = await invoke(
+                            lvm_sci_pwi.ping(),
+                            lvm_sci_foc.ping()
+                            return_exceptions=True
+                        )
+ 
 
 ## Classic command calls
 Another feature of clu+ is to use it outside of the asyncio loop, the classic way. There are only some minor differences with the asyncio usage:
