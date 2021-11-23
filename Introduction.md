@@ -115,7 +115,7 @@ Always use try-exception blocks !
 
          await proto_proxy.fitsStyleData(fits_dict)
 
-**WARNING**: Don't use single quote ' in strings, json can handle that quite well, but the click parser goes bananas.
+**WARNING**: Don't use single quotes ' in strings, json can handle that quite well, but the click parser goes bananas.
 
 1. Numpy types with json pickle: alternative way of transfering complex data, eg: numpy array's, see [here](https://github.com/sdss/cluplus/blob/8eec4bde7c4c1d80c91af897a63d5f5b911cffba/tests/proto/actor/commands/complex_data_with_jsonpickle.py#L57).
 
