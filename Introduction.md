@@ -168,7 +168,7 @@ While command(s) are running its possible to get status updates.
     
         await lvm_sci_foc.moveToLimit(-1, callback=callback)
 
-### Handling errors with invoke
+### Handling errors from invoke
 
 1. When several commands are run with _invoke_ some or all can fail, if there is an error it throws an exception _cluplus.exceptions.ProxyPartialInvokeException_ and the return values and errors are added to the exception as a list.
 
