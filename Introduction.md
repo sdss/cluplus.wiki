@@ -125,7 +125,7 @@ Always use try-exception blocks !
                               formats='int16,a20,float32,a10',
                               names='order,name,mag,Sp')
 
-         await proto_proxy.bigData(pickle(bright)
+         await proto_proxy.bigData(pickle(bright))
 
 ### Reply parameters
 clu+ only returns the body from the final reply: _replies[-1].body_, errors are handled through exceptions.
