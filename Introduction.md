@@ -195,6 +195,8 @@ then the return values and errors can be parsed afterwards.
                         )
 
 ### Non-blocking calls
+WARNING: currently not working
+
 Sometimes its necessary to have a way to call commands without waiting until it is finished, maybe you wanna call extra commands while a long running is going on. Therefore non-blocking commands are added with the prefix _nowait__
 
 1. In an asyncio enviroment you can do:
