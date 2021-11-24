@@ -203,8 +203,8 @@ Another feature of clu+ is to use it outside of the asyncio loop, the classic wa
         lvm_sci_pwi = Proxy(amqpc, "lvm.sci.pwi")
         lvm_sci_pwi.start()
 
-        lvm_sci_foc = Proxy(amqpc, "lvm.sci.foc")
-        lvm_sci_foc.start()
+        # ... or in one line
+        lvm_sci_foc = Proxy(amqpc, "lvm.sci.foc").start()
 
     except Exception as e:
         amqpc.log.error(f"Exception: {e}")
