@@ -199,10 +199,10 @@ Sometimes its necessary to have a way to call commands without waiting until it 
 
 1. In an async enviroment you can do:
 
-        fsci  = lvm_sci_pwi.nowait_gotoRaDecJ2000(ra, dec)
-        fskye = lvm_skye_pwi.nowait_gotoRaDecJ2000(ra, dec)
-        fskyw = lvm_skyw_pwi.nowait_gotoRaDecJ2000(ra, dec)
-        fspec = lvm_spec_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fsci  = await lvm_sci_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fskye = await lvm_skye_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fskyw = await lvm_skyw_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fspec = await lvm_spec_pwi.nowait_gotoRaDecJ2000(ra, dec)
 
         # do something
 
