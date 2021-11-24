@@ -220,7 +220,7 @@ Sometimes its necessary to have a way to call commands without waiting until it 
         def callback(reply):
               amqp.log.debug(f" {CommandStatus.code_to_status(reply.message_code)} {reply.sender}: {reply.body}")
 
-        await lvm_spec_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        await lvm_spec_pwi.nowait_gotoRaDecJ2000(ra, dec, callback=callback)
 
 ## Classic command calls
 Another feature of clu+ is to use it outside of the asyncio loop, the classic way. There are only some minor differences with the asyncio usage:
