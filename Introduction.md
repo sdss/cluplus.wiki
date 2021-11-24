@@ -193,7 +193,24 @@ then the return values and errors can be parsed afterwards.
                             lvm_sci_foc.ping()
                             return_exceptions=True
                         )
- 
+
+### Non-blocking calls
+Sometimes its necessary to have a way to call commands without waiting until it is finished, maybe you wanna call extra commands while a long running is going on. Therefore non-blocking commands are added with the prefix _nowait__
+
+1. In an async enviroment you can do:
+
+        fsci  = lvm_sci_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fskye = lvm_skye_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fskyw = lvm_skyw_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fspec = lvm_spec_pwi.nowait_gotoRaDecJ2000(ra, dec)
+
+        # do something
+
+        await fsci
+        await fskye
+        await fskyw
+        await fspec
+
 
 ## Classic command calls
 Another feature of clu+ is to use it outside of the asyncio loop, the classic way. There are only some minor differences with the asyncio usage:
