@@ -195,15 +195,15 @@ then the return values and errors can be parsed afterwards.
                         )
 
 ### Non-blocking calls
-WARNING: currently not working
+WARNING: experimental feature
 
 Sometimes its necessary to have a way to call commands without waiting until it is finished, maybe you wanna call extra commands while a long running is going on. Therefore non-blocking commands are added with the prefix _nowait__
 
 1. In an asyncio enviroment you can do:
 
-        fsci  = await lvm_sci_pwi.nowait_gotoRaDecJ2000(ra, dec)
-        fskye = await lvm_skye_pwi.nowait_gotoRaDecJ2000(ra, dec)
-        fskyw = await lvm_skyw_pwi.nowait_gotoRaDecJ2000(ra, dec)
+        fsci  = await lvm_sci_pwi.gotoRaDecJ2000(ra, dec, nowait=True)
+        fskye = await lvm_skye_pwi.gotoRaDecJ2000(ra, dec, nowait=True)
+        fskyw = await lvm_skyw_pwi.gotoRaDecJ2000(ra, dec, nowait=True)
         fspec = await lvm_spec_pwi.nowait_gotoRaDecJ2000(ra, dec)
 
         # do something
@@ -222,7 +222,7 @@ Sometimes its necessary to have a way to call commands without waiting until it 
         def callback(reply):
               amqp.log.debug(f" {CommandStatus.code_to_status(reply.message_code)} {reply.sender}: {reply.body}")
 
-        await lvm_spec_pwi.nowait_gotoRaDecJ2000(ra, dec, callback=callback)
+        await lvm_spec_pwi.gotoRaDecJ2000(ra, dec, nowait=True, callback=callback)
 
 ## Classic command calls
 Another feature of clu+ is to use it outside of the asyncio loop, the classic way. There are only some minor differences with the asyncio usage:
