@@ -87,34 +87,26 @@ Always use try-exception blocks !
         amqpc.log.error(f"Exception: {e}")
         
 ### Send parameters
-1. Basic parameters int, float, string, bool
+#### Basic parameters int, float, string, bool
        
         await lvm_sci_pwi.setEnabled(True)
         await lvm_sci_foc.moveRelative(10, "DEG")
 
-1. Parameters used as click options: Sending parameters as click options is without prepending _--_, which is done internally
+#### Parameters used as click options
+Sending parameters as click options is without prepending _--_, which is done internally
 
         lvm_sci_pwi.offset(ra_add_arcsec=10)
 
-1. Complex parameters: This can be accomplished implementing your own click.ParamType and json, see [here](https://github.com/sdss/cluplus/blob/ab89c95676acfabce87fda161a77fe75ccaa536d/tests/proto/actor/commands/complex_data_with_jsonstring.py)
+#### Complex parameters
+This can be accomplished implementing your own click.ParamType and json, see [here](https://github.com/sdss/cluplus/blob/ab89c95676acfabce87fda161a77fe75ccaa536d/tests/proto/actor/commands/complex_data_with_jsonstring.py)
 
-         # **WARNING**: Don't use single quotes ' in strings, json can handle that quite well, but the click parser goes bananas.
+**WARNING**: Don't use single quotes ' in strings, json can handle that quite well, but the click parser goes bananas.
 
          l = [1,2,3,4]
          d = {'a"': 10, "b": 20}
          m = ["Hello there", 3, 0.815, {'D': 4711, 'e': "88"}]
 
          await proto_proxy.sendData(l, d, m)
-
-1. Numpy types with json pickle: alternative way of transfering complex data, eg: numpy array's, see [here](https://github.com/sdss/cluplus/blob/8eec4bde7c4c1d80c91af897a63d5f5b911cffba/tests/proto/actor/commands/complex_data_with_jsonpickle.py#L57).
-
-         bright = np.rec.array([(1,'Sirius', -1.45, 'A1V'),
-                              (2,'Canopus', -0.73, 'F0Ib'),
-                              (3,'Rigil Kent', -0.1, 'G2V')],
-                              formats='int16,a20,float32,a10',
-                              names='order,name,mag,Sp')
-
-         await proto_proxy.bigData(pickle(bright))
 
 #### Filling the fits header
 
@@ -137,16 +129,27 @@ On the Actor side it can be used to create a basecam.CardGroup
 
             cg = CardGroup(data)
 
+#### Numpy types with json pickle
+Alternative way of transfering complex data, eg: numpy array's, see [here](https://github.com/sdss/cluplus/blob/8eec4bde7c4c1d80c91af897a63d5f5b911cffba/tests/proto/actor/commands/complex_data_with_jsonpickle.py#L57).
+
+         bright = np.rec.array([(1,'Sirius', -1.45, 'A1V'),
+                              (2,'Canopus', -0.73, 'F0Ib'),
+                              (3,'Rigil Kent', -0.1, 'G2V')],
+                              formats='int16,a20,float32,a10',
+                              names='order,name,mag,Sp')
+
+         await proto_proxy.bigData(pickle(bright))
+
 
 ### Reply parameters
 clu+ only returns the body from the final reply: _replies[-1].body_, errors are handled through exceptions.
-1. with clu json dictionary
+#### with reply dictionary
 
         rc = await lvm_sci_pwi.isReachable()
         # not a really good thing to do, if the key names change, the schema doesnt help.
         isReachable = rc["Reachable"]
 
-1. with unpack()
+#### with unpack()
 
         # with one return parameter, good to go
         isReachable = unpack(await lvm_sci_pwi.isReachable())
