@@ -106,12 +106,12 @@ Always use try-exception blocks !
 
          # or even more complex things
 
-         fits_dict = { \
-             'CRPIX1': [               535.384, "x-coordinate of reference pixel"], \
-             'CRPIX2': [                536.67, "y-coordinate of reference pixel"], \
-             'CRVAL1': [    8.561000000000E+03, "first axis value at reference pixel"], \
-             'CRVAL2': [    0.000000000000E+00, "second axis value at reference pixel2"] \
-         }
+         fits_dict = [ \
+             ['CRPIX1',               535.384, "x-coordinate of reference pixel"], \
+             ['CRPIX2',                536.67, "y-coordinate of reference pixel"], \
+             ['CRVAL1',    8.561000000000E+03, "first axis value at reference pixel"], \
+             ['CRVAL2',    0.000000000000E+00, "second axis value at reference pixel2"] \
+         ]
 
          await proto_proxy.fitsStyleData(fits_dict)
 
