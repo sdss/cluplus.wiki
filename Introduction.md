@@ -22,7 +22,7 @@ Most of the examples from here are using the actor from [lvmtan](https://github.
 ## Actor prerequisits
 
 Before using the clu+ client an extra actor command to retrieve the supported commands of the actor is needed, 
-see [here](https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/actor/commands/__init__.py#L6)
+see [here](https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/actor/commands/__init__.py#L9)
 
 
     from clu.parsers.click import command_parser
