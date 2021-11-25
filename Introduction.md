@@ -104,7 +104,7 @@ Always use try-exception blocks !
 
          await proto_proxy.sendData(l, d, m)
 
-         # or even more complex things
+1. Filling the fits header
 
          fits_dict = [ \
              ['CRPIX1',               535.384, "x-coordinate of reference pixel"], \
@@ -114,6 +114,16 @@ Always use try-exception blocks !
          ]
 
          await proto_proxy.fitsStyleData(fits_dict)
+
+On the Actor side it can be used to create a basecam.CardGroup
+
+        from basecam import CardGroup
+
+        @command_parser.command("fitsStyleData")
+        @click.argument("data", type=JsonStringParamType())
+        async def extraFitsData(command: Command, data):
+
+            cg = CardGroup(data)
 
 **WARNING**: Don't use single quotes ' in strings, json can handle that quite well, but the click parser goes bananas.
 
