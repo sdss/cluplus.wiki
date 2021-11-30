@@ -110,14 +110,14 @@ This can be accomplished implementing your own click.ParamType and json, see [he
 
 #### Filling the fits header
 
-         fits_dict = [ \
+         fits_list = [ \
              ['CRPIX1',               535.384, "x-coordinate of reference pixel"], \
              ['CRPIX2',                536.67, "y-coordinate of reference pixel"], \
              ['CRVAL1',    8.561000000000E+03, "first axis value at reference pixel"], \
              ['CRVAL2',    0.000000000000E+00, "second axis value at reference pixel2"] \
          ]
 
-         await proto_proxy.fitsStyleData(fits_dict)
+         await proto_proxy.fitsStyleData(fits_list)
 
 On the Actor side it can be used to create a basecam.CardGroup
 
