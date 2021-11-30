@@ -26,7 +26,7 @@ see [here](https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83
 
 
     from clu.parsers.click import command_parser
-    from cluplus.parsers.click import __commands, foo
+    from cluplus.parsers.click import __commands
 
     command_parser.add_command(__commands)
 
