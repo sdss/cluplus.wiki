@@ -276,5 +276,5 @@ The rest is more less the same as with the asyncio commands from before.
 
 ## Notes
 * In the classic mode for every command it opens/closes a connection to the actor, so it is a little slower, maybe this could be fixed with a python thread.
-* Dont mix asyncio & classic mode, it will not work.
+* Dont mix asyncio & classic mode proxies, it will not work.
 
