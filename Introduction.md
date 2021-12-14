@@ -180,7 +180,7 @@ While command(s) are running its possible to get status updates.
              if CommandStatus.code_to_status(reply.message_code) == CommandStatus.DONE:
                   amqp.log.debug(f"DONE {reply.sender}: {reply.body}")
              else:
-                  amqp.log.debug("BUSY {reply.sender}: {reply.body}")
+                  amqp.log.debug(f"BUSY {reply.sender}: {reply.body}")
                   
     
         await lvm_sci_foc.moveToLimit(-1, callback=callback)
