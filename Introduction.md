@@ -277,7 +277,7 @@ The rest is more less the same as with the asyncio commands from before.
 ## Notes
 * In the classic mode for every command it opens/closes a connection to the actor, so it is a little slower, maybe this could be fixed with a python thread.
 * Dont mix asyncio & classic mode proxies, it will not work.
-* Maybe using [types.SimpleNamespace](https://docs.python.org/3/library/types.html#types.SimpleNamespace) converting the AMQReply directly into an object instead of return a dict, instead of _reply["SOMEKEY"]_ it whould be _reply.somekey_.
+* Maybe using [types.SimpleNamespace](https://docs.python.org/3/library/types.html#types.SimpleNamespace) converting the AMQReply directly into an object instead of return a dict, instead of _reply["SOMEKEY"]_ it whould be _reply.somekey_. Best way whould be an option _object_hook_ for _AMQPClient_ passing to _json.loads_ in _AMQPReply_.
 
         class AMQPReply(object):
              """Wrapper for an `~aio_pika.IncomingMessage` that expands and decodes it.
