@@ -48,7 +48,7 @@ an even better way is to define exceptions and return them.
 Then on the client side the exceptions can be handled by exception type and no error string parsing has to be done.
 
     try:
-        await async_proto_proxy.errPassAsError()
+        await my_proxy.call_something()
 
     except ProtoActorAPIError as ex:
         pass
