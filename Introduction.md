@@ -272,10 +272,10 @@ Calls to Commands in parallel with invoke have to be prepended with _async__, ot
             lvm_sci_foc.async_ping()
         )
 
-The rest is more less the same as with the asyncio commands from before.
+The rest is more less the same as with the asyncio commands from before, except non-blocking calls.
 
 ## Notes
-* In the classic mode for every command it opens/closes a connection to the actor, so it is a little slower, maybe this could be fixed with a python thread.
+* In the classic mode for every command it opens/closes a connection to the actor, so it is a little slower, maybe this should be fixed with a python thread.
 * Dont mix asyncio & classic mode proxies, it will not work.
 * Maybe using [types.SimpleNamespace](https://docs.python.org/3/library/types.html#types.SimpleNamespace) converting the AMQReply directly into an object instead of returning a dict: _reply["SOMEKEY"]_ vs _reply.somekey_. Best way whould be an option _object_hook_ for _AMQPClient_ passing to _json.loads_ in _AMQPReply_.
 
