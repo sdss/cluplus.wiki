@@ -91,6 +91,14 @@ Always use try-exception blocks !
        
         await lvm_sci_pwi.setEnabled(True)
         await lvm_sci_foc.moveRelative(10, "DEG")
+  
+With cluplus >= 0.0.18 strings are automatically quoted internally with shlex.quote() so spaces and quotes shouldnt do any harm,
+
+        await proto_proxy.send_a_string("°#~ !% \" ' ")
+
+except if a string is already quoted.
+
+        await proto_proxy.send_a_string('"!% \' " "')
 
 #### Parameters used as click options
 Sending parameters as click options is without prepending _--_, which is done internally
