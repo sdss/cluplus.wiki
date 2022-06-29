@@ -245,46 +245,7 @@ Sometimes its necessary to have a way to call commands without waiting until it 
 
         await lvm_spec_pwi.gotoRaDecJ2000(ra, dec, nowait=True, callback=callback)
 
-## Classic command calls
-Another feature of clu+ is to use it outside of the asyncio loop, the classic way. There are only some minor differences with the asyncio usage:
-### No await - never
-
-    try:
-        amqpc = AMQPClient(name=f"should.be.unique.proxy")
-        # we do not start the client, it will be done by the proxy.
-
-        lvm_sci_pwi = Proxy(amqpc, "lvm.sci.pwi")
-        lvm_sci_pwi.start()
-
-        # ... or in one line
-        lvm_sci_foc = Proxy(amqpc, "lvm.sci.foc").start()
-
-    except Exception as e:
-        amqpc.log.error(f"Exception: {e}")
-
-### First contact
-Sequential calls are the same without await.
-
-      try:
-          lvm_sci_pwi.ping()
-          lvm_sci_foc.ping()
-  
-      except Exception as e:
-          amqpc.log.error(f"Exception: {e}")
-
-### Parallel calls 
-Calls to Commands in parallel with invoke have to be prepended with _async__, otherwise the commands will be run sequentially. I have chosen the prepend _async__ over an extra named parameter.
-
-        invoke(
-            lvm_sci_pwi.async_ping(),
-            lvm_sci_foc.async_ping()
-        )
-
-The rest is more less the same as with the asyncio commands from before, except non-blocking calls.
-
 ## Notes
-* In the classic mode for every command it opens/closes a connection to the actor, so it is a little slower, maybe this should be fixed with a python thread.
-* Dont mix asyncio & classic mode proxies, it will not work.
 * Maybe using [types.SimpleNamespace](https://docs.python.org/3/library/types.html#types.SimpleNamespace) converting the AMQReply directly into an object instead of returning a dict: _reply["SOMEKEY"]_ vs _reply.somekey_. Best way whould be an option _object_hook_ for _AMQPClient_ passing to _json.loads_ in _AMQPReply_.
 
         class AMQPReply(object):
