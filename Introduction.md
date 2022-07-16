@@ -9,6 +9,18 @@ Using _!include YOUR_CONFIG_FILE_ in your master config file (eg: [[lvmnps_dli.y
         DLI_NPS_02: !include lvmnps_dli_2.yml
     ---- snip ----
 
+Using _!ENV ${ENVIROMENT_VARIABLE} will be expanded, also more complex shell expanding with default is supported,
+see [here](https://devhints.io/bash).
+
+
+    ---- snip ----
+    actor:
+        name: lvmnps
+        host: !env "${RMQ_HOST:-localhost}"
+        port: 5672
+        log_dir: '~/tmp/log'lude lvmnps_dli_2.yml
+    ---- snip ----
+
 Just use a named parameter _loader_ while instancing the Actor, see [[ here | https://github.com/sdss/cluplus/blob/0b6f5937b4832aa63a8b9f0d287ede83cadec19c/tests/proto/actor/actor.py#L66]]
 
     from clu.actor import AMQPActor
