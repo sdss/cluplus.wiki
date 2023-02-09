@@ -253,7 +253,7 @@ Sometimes its necessary to have a way to call commands without waiting until it 
         amqp.log.sh.setLevel(DEBUG)
 
         def callback(reply):
-              amqp.log.debug(f" {CommandStatus.code_to_status(reply.message_code)} {reply.sender}: {reply.body}")
+              amqp.log.debug(f"{reply.sender}{reply.command_status}: {reply}")
 
         await lvm_spec_pwi.gotoRaDecJ2000(ra, dec, nowait=True, callback=callback)
 
